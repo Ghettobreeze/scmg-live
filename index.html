@@ -75,6 +75,9 @@ nav .btn{min-height:44px;border-color:var(--y);background:var(--y);color:var(--k
 .story{background:var(--k);color:var(--w)}
 .story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
 .swap{display:grid;gap:10px}
+.crew{margin:0 0 18px;border:4px solid var(--w);transform:rotate(-1.5deg);box-shadow:8px 8px 0 var(--y)}
+.crew img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 25%}
+.crew figcaption{background:var(--w);color:var(--k);font-weight:800;font-size:15px;padding:8px 12px}
 .swap div{border:3px solid var(--w);padding:16px 18px;font-weight:800;font-size:20px;display:flex;justify-content:space-between;gap:12px}
 .swap div s{color:#9a9a9a}
 .swap div:last-child{background:var(--y);color:var(--k);border-color:var(--y);transform:rotate(-1.5deg)}
@@ -159,9 +162,12 @@ footer small{color:#aaa}
 </div></section>
 
 <section class="band story" id="story"><div class="wrap">
+ <div>
+ <figure class="crew"><img src="smash-crew.jpg" alt="Smashius Clay on stage with fellow comedians" width="900" height="1227" loading="lazy"><figcaption>With the Chicago comedy family</figcaption></figure>
  <div class="swap" aria-label="Career change">
   <div><span>Job title</span><s>IT consultant</s></div>
   <div><span>Now</span><span>Stand-up comedian</span></div>
+ </div>
  </div>
  <div>
   <h2>From fixing computers to <span>breaking rooms</span></h2>
