@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
 <title>Smashius Clay · Comedian</title>
 <meta name="description" content="Smashius Clay — Chicago stand-up comedian. Watch clips, catch a show, book him for your stage, party, campus or brand.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +26,6 @@ a{color:inherit}
 h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
 h2{font-size:clamp(40px,6vw,72px);text-transform:uppercase}
 .mark{font-family:"Permanent Marker",cursive}
-.sample{background:var(--k);color:var(--y);font-size:13px;text-align:center;padding:7px 12px}
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:var(--k);color:var(--w);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:10px max(5vw,16px)}
 nav .logo{font-family:Anton,sans-serif;font-size:26px;letter-spacing:.5px;text-decoration:none}
@@ -64,6 +62,7 @@ nav .btn{min-height:44px;border-color:var(--y);background:var(--y);color:var(--k
 /* clips */
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:28px}
 .head p{margin:0;max-width:46ch}
+.watch{border:3px solid var(--line);box-shadow:6px 6px 0 var(--y);background:var(--card);padding:clamp(20px,3vw,32px);display:grid;gap:16px}.watch p{margin:0;font-size:19px;max-width:60ch}
 .clips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
 .clip{background:var(--card);border:3px solid var(--line);box-shadow:6px 6px 0 var(--y)}
 .clip .vid{aspect-ratio:4/3;width:100%;background:repeating-linear-gradient(135deg,#1d1d1d 0 14px,#232323 14px 28px);display:grid;place-items:center;color:var(--y);text-align:center;position:relative}
@@ -122,7 +121,6 @@ footer small{color:#aaa}
 </style>
 </head>
 <body>
-<div class="sample">Sample concept by Breezy Career Services for Smashius Clay. Not live yet. Clips are placeholders until his media is in.</div>
 
 <nav>
  <a class="logo" href="#top">SMASHIUS <b>CLAY</b></a>
@@ -155,10 +153,11 @@ footer small{color:#aaa}
 </div></div>
 
 <section class="band" id="clips"><div class="wrap">
- <div class="head"><h2>Clips</h2><p>Stand-up, skits and full sets. If you laughed on your phone, imagine it in the room.</p></div>
- <div class="clips" id="clipGrid"></div>
- <p class="fine" style="margin-top:16px">Placeholder tiles. His real clips go here once his Google Drive is shared.</p>
- <p style="margin-top:18px"><a class="btn red" href="https://www.youtube.com/@Smashius_Clay">More on YouTube</a></p>
+ <div class="head"><h2>Clips</h2><p>If you laughed on your phone, imagine it in the room.</p></div>
+ <div class="watch">
+  <p>Stand-up clips, full sets and skits drop on YouTube and TikTok first. Pull up there, then pull up to a show.</p>
+  <div class="cta"><a class="btn red" href="https://www.youtube.com/@Smashius_Clay">Watch on YouTube</a><a class="btn black" href="https://www.tiktok.com/@smashius">Watch on TikTok</a></div>
+ </div>
 </div></section>
 
 <section class="band story" id="story"><div class="wrap">
@@ -194,7 +193,7 @@ footer small{color:#aaa}
   <p class="fine">Prefer email? <b>SCMG.Savant.Ali@gmail.com</b></p>
  </div>
  <div>
-  <form id="bookForm" name="booking" method="POST" data-netlify="true" netlify-honeypot="company_site">
+  <form id="bookForm" name="booking">
    <input type="hidden" name="form-name" value="booking">
    <p hidden><label>Leave blank <input name="company_site"></label></p>
    <fieldset class="chips"><legend>What's the gig? <span class="req">*</span></legend>
@@ -242,16 +241,6 @@ footer small{color:#aaa}
 
 <script>
 {
-const clips=[
- {t:"Stand-up clip #1",d:"His strongest 60 seconds goes here."},
- {t:"Stand-up clip #2",d:"A crowd-work moment that shows he can work any room."},
- {t:"Skit",d:"One of his skits, for the folks who found him on their feed."},
- {t:"Full set",d:"A longer set for bookers who want to see how he holds a stage."},
- {t:"Brand promo",d:"Promo work for a business, for brands thinking of hiring him."},
- {t:"Collab",d:"A collab with another creator."}
-];
-document.getElementById('clipGrid').innerHTML=clips.map(c=>`<article class="clip"><div class="vid"><div class="play"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#0d0d0d"/></svg></div><small>Video from his Drive goes here</small></div><h3>${c.t}</h3><p>${c.d}</p></article>`).join('');
-
 const SHEET="https://docs.google.com/spreadsheets/d/e/2PACX-1vRc2DimbAeUUSWWmqubxgVG29RalMqkiNFPTKu_aNKO8YFKEDjagCC3ngFZgc0VSLwvYG8qsDaysrtV/pub?gid=169342135&single=true&output=csv";
 const list=document.getElementById('showList');
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -266,16 +255,16 @@ fetch(SHEET,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then
  list.innerHTML=shows.length?shows.map(s=>{const url=/^https?:\/\//i.test(s.link)?s.link:'';return `<div class="show"><div class="d"><small>${M[s.d.getMonth()]}</small>${String(s.d.getDate()).padStart(2,'0')}</div><div><b>${esc(s.name||'Live comedy')}</b>${esc([s.venue,s.city].filter(Boolean).join(' · '))}${s.time?' · '+esc(s.time):''}</div>${url?`<a class="btn black" href="${esc(url)}">Tickets</a>`:'<a class="btn black" href="#book">Details</a>'}</div>`}).join(''):empty;
 }).catch(()=>{list.innerHTML=empty});
 
-/* On the live site (Netlify), the form posts to Netlify Forms and emails his team.
-   In this preview there is nowhere to send it, so it shows a confirmation instead. */
-const LIVE=/netlify\.app$|smashiusclay\./i.test(location.hostname);
+/* No server here: the form opens the visitor's email app with the request filled in, addressed to Smash. */
+const TO='SCMG.Savant.Ali@gmail.com';
 const f=document.getElementById('bookForm'),ok=document.getElementById('ok');
 f.addEventListener('submit',e=>{
- if(LIVE)return;
  e.preventDefault();
+ const v=n=>(f.elements[n]&&f.elements[n].value||'').trim();
  const gig=(f.querySelector('input[name=gig]:checked')||{}).value||'';
- const name=f.elements['name'].value.trim().split(' ')[0]||'there';
- ok.textContent=`Preview only: on the live site, this ${gig.toLowerCase()} request would go straight to Smashius Clay's inbox. Thanks, ${name}!`;
+ const body=[`Gig: ${gig}`,`Name: ${v('name')}`,`Organization/venue: ${v('organization')}`,`Email: ${v('email')}`,`Phone: ${v('phone')}`,`Date: ${v('date')}`,`City: ${v('city')}`,`Crowd size: ${v('crowd')}`,`Budget: ${v('budget')}`,'',`Details: ${v('details')}`].join('\n');
+ location.href=`mailto:${TO}?subject=${encodeURIComponent('Booking request: '+gig+' – '+v('date'))}&body=${encodeURIComponent(body)}`;
+ ok.textContent=`Your email app should open with the request ready to send. If it didn't, email ${TO} with your date, city and budget.`;
  ok.classList.add('show');
 });
 }
