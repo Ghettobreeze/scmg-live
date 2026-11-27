@@ -51,8 +51,8 @@ nav .btn{min-height:44px;border-color:var(--y);background:var(--y);color:var(--k
 .tag{font-size:clamp(20px,2.4vw,26px);font-weight:600;max-width:30ch;margin:0 0 22px}
 .tag .mark{font-size:1.1em}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.poster{position:relative;aspect-ratio:4/5;background:var(--k);border:4px solid var(--k);box-shadow:12px 12px 0 var(--r);transform:rotate(2deg)}
-.poster svg{position:absolute;inset:0;width:100%;height:100%}
+.poster{position:relative;aspect-ratio:4/5;background:var(--k);overflow:visible;border:4px solid var(--k);box-shadow:12px 12px 0 var(--r);transform:rotate(2deg)}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 20%;display:block}
 .tape{position:absolute;width:120px;height:32px;background:rgba(255,253,245,.75);top:-14px;left:50%;transform:translateX(-50%) rotate(-4deg)}
 .live{position:absolute;right:-18px;top:18%;background:var(--r);color:#fff;font-family:Anton,sans-serif;font-size:28px;padding:14px 14px;border-radius:50%;width:104px;height:104px;display:grid;place-items:center;text-align:center;line-height:1;transform:rotate(12deg);box-shadow:0 0 0 4px var(--k)}
 @media (prefers-reduced-motion:no-preference){.beam{animation:flick 4s infinite}@keyframes flick{0%,92%,100%{opacity:.9}94%{opacity:.55}96%{opacity:.95}}}
@@ -119,7 +119,7 @@ footer small{color:#aaa}
 </style>
 </head>
 <body>
-<div class="sample">Sample concept by Breezy Career Services for Smashius Clay. Not live yet. Clips, photos and show dates are placeholders until his media is in.</div>
+<div class="sample">Sample concept by Breezy Career Services for Smashius Clay. Not live yet. Clips are placeholders until his media is in.</div>
 
 <nav>
  <a class="logo" href="#top">SMASHIUS <b>CLAY</b></a>
@@ -138,30 +138,9 @@ footer small{color:#aaa}
     <a class="btn ghost" href="#clips">Watch clips</a>
    </div>
   </div>
-  <div class="poster" aria-label="Illustration of a microphone under a spotlight">
+  <div class="poster">
    <span class="tape"></span>
-   <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-     <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd60a" stop-opacity=".85"/><stop offset="1" stop-color="#ffd60a" stop-opacity="0"/></linearGradient>
-     <radialGradient id="pool" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd60a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd60a" stop-opacity="0"/></radialGradient>
-     <pattern id="brick" width="60" height="30" patternUnits="userSpaceOnUse"><rect width="60" height="30" fill="#151515"/><path d="M0 15H60M30 0V15M0 15V30M60 15V30" stroke="#232323" stroke-width="3"/></pattern>
-    </defs>
-    <rect width="400" height="500" fill="url(#brick)"/>
-    <polygon class="beam" points="170,0 230,0 340,440 60,440" fill="url(#beam)"/>
-    <ellipse cx="200" cy="452" rx="150" ry="26" fill="url(#pool)"/>
-    <!-- stand -->
-    <rect x="195" y="250" width="10" height="200" fill="#2b2b2b"/><rect x="198" y="250" width="3" height="200" fill="#5a5a5a"/>
-    <path d="M150 452 L200 430 L250 452" stroke="#2b2b2b" stroke-width="10" fill="none" stroke-linecap="round"/>
-    <!-- mic -->
-    <rect x="186" y="190" width="28" height="70" rx="8" fill="#1f1f1f"/><rect x="190" y="190" width="6" height="70" rx="3" fill="#4a4a4a"/>
-    <circle cx="200" cy="160" r="44" fill="#3a3a3a"/>
-    <circle cx="200" cy="160" r="44" fill="none" stroke="#0d0d0d" stroke-width="4"/>
-    <g stroke="#262626" stroke-width="3"><path d="M160 150H240M160 165H240M163 135H237M168 180H232M178 122H222"/><path d="M185 118V203M200 116V204M215 118V203"/></g>
-    <path d="M176 128 A40 40 0 0 1 222 122" stroke="#fffdf5" stroke-opacity=".55" stroke-width="6" fill="none" stroke-linecap="round"/>
-    <!-- scribbles -->
-    <text x="40" y="70" font-family="Permanent Marker, cursive" font-size="30" fill="#e5161d" transform="rotate(-8 40 70)">HA!</text>
-    <text x="290" y="330" font-family="Permanent Marker, cursive" font-size="26" fill="#fffdf5" transform="rotate(10 290 330)">sheesh</text>
-   </svg>
+   <img src="smash-stage.jpg" alt="Smashius Clay on stage with a mic in front of a red curtain" width="900" height="1315">
    <span class="live">LIVE<br>&amp;<br>LOUD</span>
   </div>
  </div>
@@ -194,7 +173,7 @@ footer small{color:#aaa}
 <section class="band" id="shows"><div class="wrap">
  <div class="head"><h2>Catch him live</h2><p>Dates drop here first. Want him in your city? Book below.</p></div>
  <div class="shows" id="showList"></div>
- <p class="fine" style="margin-top:12px">Sample dates for layout only. Real shows get added as they're booked.</p>
+ 
 </div></section>
 
 <section class="band book" id="book"><div class="wrap">
@@ -267,12 +246,19 @@ const clips=[
 ];
 document.getElementById('clipGrid').innerHTML=clips.map(c=>`<article class="clip"><div class="vid"><div class="play"><svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l14 8-14 8z" fill="#0d0d0d"/></svg></div><small>Video from his Drive goes here</small></div><h3>${c.t}</h3><p>${c.d}</p></article>`).join('');
 
-const shows=[
- {m:"Dec",d:"12",v:"Sample comedy showcase",c:"Chicago, IL",l:"Tickets"},
- {m:"Jan",d:"09",v:"Sample hosting gig",c:"Chicago, IL",l:"Tickets"},
- {m:"Feb",d:"14",v:"Sample date-night show",c:"Your city?",l:"Book it"}
-];
-document.getElementById('showList').innerHTML=shows.length?shows.map(s=>`<div class="show"><div class="d"><small>${s.m}</small>${s.d}</div><div><b>${s.v}</b>${s.c}</div><a class="btn black" href="#book">${s.l}</a></div>`).join(''):'<div class="empty">No dates posted right now. Follow on Instagram for drops, or book him for yours.</div>';
+const SHEET="https://docs.google.com/spreadsheets/d/e/2PACX-1vRc2DimbAeUUSWWmqubxgVG29RalMqkiNFPTKu_aNKO8YFKEDjagCC3ngFZgc0VSLwvYG8qsDaysrtV/pub?gid=169342135&single=true&output=csv";
+const list=document.getElementById('showList');
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const empty='<div class="empty">No dates posted right now. Follow <b>@Smashius_Clay</b> for drops, or book him for yours.</div>';
+const parseCSV=txt=>{const rows=[];let row=[],f='',q=false;for(let i=0;i<txt.length;i++){const c=txt[i];if(q){if(c=='"'){if(txt[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&txt[i+1]=='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}if(f||row.length){row.push(f);rows.push(row)}return rows};
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+list.innerHTML='<div class="empty">Loading show dates…</div>';
+fetch(SHEET,{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+ const today=new Date();today.setHours(0,0,0,0);
+ const shows=parseCSV(t).slice(1).map(r=>{const d=new Date((r[0]||'').trim()+'T00:00:00');return{d,time:r[1],name:r[2],venue:r[3],city:r[4],link:(r[5]||'').trim()}})
+  .filter(s=>!isNaN(s.d)&&s.d>=today).sort((a,b)=>a.d-b.d).slice(0,10);
+ list.innerHTML=shows.length?shows.map(s=>{const url=/^https?:\/\//i.test(s.link)?s.link:'';return `<div class="show"><div class="d"><small>${M[s.d.getMonth()]}</small>${String(s.d.getDate()).padStart(2,'0')}</div><div><b>${esc(s.name||'Live comedy')}</b>${esc([s.venue,s.city].filter(Boolean).join(' · '))}${s.time?' · '+esc(s.time):''}</div>${url?`<a class="btn black" href="${esc(url)}">Tickets</a>`:'<a class="btn black" href="#book">Details</a>'}</div>`}).join(''):empty;
+}).catch(()=>{list.innerHTML=empty});
 
 /* On the live site (Netlify), the form posts to Netlify Forms and emails his team.
    In this preview there is nowhere to send it, so it shows a confirmation instead. */
